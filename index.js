@@ -2,7 +2,20 @@ const express = require("express");
 const app = express();
 
 app.use(express.json());
+const API_KEY = "12345";
 
+app.use((req, res, next) => {
+  const key = req.query.apiKey;
+
+  if (!key || key !== API_KEY) {
+    return res.status(401).json({
+      success: false,
+      message: "Unauthorized: Invalid API Key"
+    });
+  }
+
+  next();
+});
 // Fake database
 let movies = [
   { id: 1, name: "Leo", rating: 8 },
